@@ -1,0 +1,4 @@
+# Outil interne d'évaluation de l'ANAMED.
+# Aucune page ne doit être indexée par les moteurs de recherche.
+User-agent: *
+Disallow: /

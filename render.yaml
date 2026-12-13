@@ -1,0 +1,50 @@
+# Déploiement Render – site statique (aucun serveur à maintenir).
+# Le fichier doit être placé à la racine du dépôt Git.
+services:
+  - type: web
+    name: cdr-evaluation-anamed
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+    routes:
+      # Application monopage : toute URL inconnue renvoie index.html.
+      # Render sert d'abord les fichiers existants (sw.js, assets, manifest).
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: geolocation=(), camera=(), microphone=()
+      # Politique de sécurité du contenu : aucune ressource externe n'est nécessaire.
+      # 'unsafe-inline' est limité aux styles, car React pose des styles en ligne
+      # (largeur des barres de progression). Aucun script en ligne n'est autorisé,
+      # sauf le filet de sécurité de index.html, autorisé par son empreinte SHA-256.
+      # ATTENTION : si le script en ligne de index.html change, recalculer cette
+      # empreinte (serveur.mjs le fait automatiquement pour le lanceur local).
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'sha256-uecRK9DtcdKVJzpGJl/yYwOjdZ0++uI4O4GRl89GIHo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      # Le service worker doit toujours être revalidé pour recevoir les mises à jour.
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      # Les fichiers de /assets sont hachés par Vite : cache long sans risque.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

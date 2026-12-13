@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Application d'évaluation des Centrales de Distribution Régionales (CDR) – Grille ANAMED v2.4" />
+    <meta name="theme-color" content="#1a73e8" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="CDR ANAMED" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Évaluation CDR – ANAMED</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <noscript>
+      <div style="max-width: 640px; margin: 60px auto; padding: 28px; border: 1px solid #d0d7de; border-radius: 12px; font-family: system-ui, 'Segoe UI', Arial, sans-serif; line-height: 1.55; color: #1f2328">
+        <h1 style="font-size: 20px; margin: 0 0 12px">JavaScript est désactivé</h1>
+        <p>Cette application a besoin de JavaScript pour fonctionner. Activez-le dans les réglages de votre navigateur, puis rechargez la page.</p>
+        <p><em>This application requires JavaScript. Enable it in your browser settings, then reload the page.</em></p>
+      </div>
+    </noscript>
+
+    <!--
+      Filet de sécurité : si la page est ouverte par double-clic (file://), le
+      navigateur bloque les modules JavaScript et l'écran resterait blanc.
+      Ce message, sans dépendance, explique quoi faire à la place.
+    -->
+    <script>
+      (function () {
+        var racine = document.getElementById("root");
+
+        function afficher(titre, lignes) {
+          if (!racine) return;
+          racine.textContent = "";
+          var boite = document.createElement("div");
+          boite.setAttribute("role", "alert");
+          boite.style.cssText =
+            "max-width:640px;margin:60px auto;padding:28px;border:1px solid #d0d7de;border-radius:12px;" +
+            "font-family:system-ui,'Segoe UI',Arial,sans-serif;line-height:1.55;color:#1f2328;background:#fff";
+          var h = document.createElement("h1");
+          h.textContent = titre;
+          h.style.cssText = "font-size:20px;margin:0 0 12px";
+          boite.appendChild(h);
+          for (var i = 0; i < lignes.length; i += 1) {
+            var p = document.createElement("p");
+            p.textContent = lignes[i];
+            p.style.margin = "0 0 10px";
+            boite.appendChild(p);
+          }
+          racine.appendChild(boite);
+        }
+
+        if (location.protocol === "file:") {
+          afficher("Ouverture directe non prise en charge / Direct file opening not supported", [
+            "Cette page a été ouverte par double-clic : le navigateur bloque alors les scripts de l'application.",
+            "Utilisez le fichier « lanceur.bat » du même dossier : il démarre l'application et ouvre votre navigateur.",
+            "This page was opened by double-click, so the browser blocks the application scripts. Use « lanceur.bat » instead.",
+          ]);
+          return;
+        }
+
+        window.setTimeout(function () {
+          if (racine && racine.childElementCount === 0) {
+            afficher("Chargement impossible / Unable to load", [
+              "L'application n'a pas pu démarrer. Rechargez la page (Ctrl+R).",
+              "Si le problème persiste, relancez « lanceur.bat ».",
+              "The application could not start. Reload the page (Ctrl+R); if the problem persists, run « lanceur.bat » again.",
+            ]);
+          }
+        }, 8000);
+      })();
+    </script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

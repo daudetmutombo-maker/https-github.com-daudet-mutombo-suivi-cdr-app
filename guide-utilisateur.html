@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide d'utilisation illustré — Évaluation des CDR (ANAMED)</title>
+<style>
+  :root { --bleu: #0f3d5c; --accent: #1f6f8b; --fond: #f4f7fa; --carte: #ffffff; --texte: #1c2b36; --mut: #5b6b77; --bordure: #d7e0e8; --alerte: #fff4e5; --ok: #e6f4ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--fond); color: var(--texte); line-height: 1.6; }
+  header.site { background: var(--bleu); color: #fff; padding: 18px 24px; }
+  header.site h1 { margin: 0 0 4px; font-size: 22px; }
+  header.site p { margin: 0; font-size: 13px; opacity: .85; }
+  nav.sommaire { background: #fff; border-bottom: 1px solid var(--bordure); padding: 10px 24px; }
+  nav.sommaire a { color: var(--accent); text-decoration: none; margin-right: 14px; font-size: 14px; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px; }
+  h2 { color: var(--bleu); border-bottom: 2px solid var(--accent); padding-bottom: 6px; font-size: 24px; }
+  h3 { color: var(--accent); font-size: 20px; margin-top: 44px; }
+  h4 { color: var(--texte); font-size: 17px; margin-bottom: 4px; }
+  section.ecran { background: var(--carte); border: 1px solid var(--bordure); border-radius: 10px; padding: 18px 20px; margin: 14px 0 22px; }
+  section.ecran h3 { margin-top: 0; }
+  p, li { font-size: 15px; }
+  .illustration { background: #eef3f7; border: 1px dashed #b8c6d2; border-radius: 8px; padding: 14px; margin: 10px 0; }
+  .illustration .bar { background: #fff; border: 1px solid var(--bordure); border-radius: 6px; padding: 8px 12px; font-size: 13px; color: var(--mut); margin-bottom: 8px; }
+  .illustration .carte { background: #fff; border: 1px solid var(--bordure); border-radius: 6px; padding: 12px; }
+  .illustration .carte h4 { margin: 0 0 6px; color: var(--bleu); }
+  .illustration .ligne { height: 8px; background: #dbe4ec; border-radius: 4px; margin: 6px 0; }
+  .illustration .gros { height: 12px; background: #c3d2dd; border-radius: 6px; }
+  .illustration .bouton { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 13px; margin-top: 8px; }
+  .illustration .lien { color: var(--accent); font-size: 13px; display: inline-block; margin-top: 8px; }
+  .illustration .avert { background: var(--alerte); border: 1px solid #f0d9b5; border-radius: 6px; padding: 8px 10px; font-size: 12px; color: #7a5b22; margin-top: 8px; }
+  .illustration .champ { border: 1px solid var(--bordure); background: #fff; border-radius: 6px; padding: 8px 10px; font-size: 13px; margin: 6px 0; }
+  .illustration pre { background: #0f3d5c; color: #dcebf5; padding: 10px; border-radius: 6px; font-size: 13px; overflow-x: auto; }
+  .commentaire { background: var(--ok); border-left: 4px solid #2e7d4f; border-radius: 6px; padding: 10px 14px; margin-top: 8px; font-size: 14px; }
+  .commentaire p { margin: 4px 0; }
+  .note-technique { background: #eef3f7; border: 1px solid var(--bordure); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: var(--mut); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+  th, td { border: 1px solid var(--bordure); padding: 6px 8px; text-align: left; }
+  th { background: #e8eef4; }
+  footer.site { background: var(--bleu); color: #fff; padding: 14px 24px; font-size: 12px; text-align: center; }
+  .chapitre { scroll-margin-top: 90px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>Guide d'utilisation illustré — Évaluation des CDR (ANAMED)</h1>
+  <p>Outil d'évaluation des Centrales de Distribution Régionales · Grille harmonisée v2.4 · version de l'application affichée : 2.4.0</p>
+</header>
+<nav class="sommaire">
+  <a href="#titre">1. Page de titre</a>
+  <a href="#presentation">2. Présentation</a>
+  <a href="#parcours-1">3. Parcours : création du compte</a>
+  <a href="#parcours-2">4. Parcours : session et récupération</a>
+  <a href="#parcours-3">5. Parcours : identification de la CDR</a>
+  <a href="#parcours-4">6. Parcours : grille, calculs, tableau de bord</a>
+  <a href="#parcours-5">7. Parcours : plan, export, documents</a>
+  <a href="#faq">8. FAQ et dépannage</a>
+  <a href="#glossaire">9. Glossaire</a>
+</nav>
+<main>
+  <h2 id="titre">1. Page de titre</h2>
+  <section class="ecran" id="titre">
+    <h3>Écran d'accueil de la session</h3>
+    <p>L'application s'ouvre sur le portail d'authentification tant qu'aucun compte n'est enregistré sur le poste. En session, l'en-tête porte le statut <strong>« Enregistré et chiffré sur ce poste »</strong>, les actions <strong>Sécurité</strong> et <strong>Verrouiller</strong>.</p>
+    <div class="illustration">
+      <div class="bar">Maquette reconstituée depuis le code source (captures non disponibles dans cet environnement)</div>
+      <div class="carte">
+        <h4>Évaluation des CDR — ANAMED</h4>
+        <div class="ligne gros"></div><div class="ligne"></div><div class="ligne"></div>
+        <span class="bouton">Identification</span> <span class="bouton">Grille d'évaluation</span> <span class="bouton">Tableaux T_</span> <span class="bouton">Tableau de bord</span> <span class="bouton">Plan d'amélioration</span> <span class="bouton">Documents</span>
+      </div>
+      <div class="avert">Statut : Enregistré et chiffré sur ce poste — actions : Sécurité / Verrouiller</div>
+    </div>
+  </section>
+
+  <h2 id="presentation">2. Présentation</h2>
+  <section class="ecran">
+    <h3>À quoi sert l'outil</h3>
+    <p>L'application d'évaluation des CDR permet à un évaluateur habilité de saisir les réponses de la grille harmonisée v2.4, de calculer les scores par composante et le score global pondéré, de produire un plan d'amélioration et d'exporter les résultats. Elle reproduit la structure et les formules du classeur Excel officiel de l'ANAMED ; elle ne remplace ni le classeur, ni la validation par l'ANAMED.</p>
+    <div class="note-technique">Aucun serveur : le compte et les données vivent dans le stockage local du navigateur. Aucune donnée n'est envoyée sur Internet.</div>
+  </section>
+
+  <h3 id="parcours-1">3. Parcours : création du compte local</h3>
+  <section class="ecran" id="creation">
+    <h4>Étape 1 — Créer le compte (écran : « Créer le compte local »)</h4>
+    <div class="illustration">
+      <div class="bar">Écran de création du compte local</div>
+      <div class="carte">
+        <h4>Créer le compte local</h4>
+        <div class="ligne"></div>
+        <div class="champ">Nom de l'évaluateur</div>
+        <div class="champ">Mot de passe</div>
+        <div class="champ">Confirmer le mot de passe</div>
+        <span class="bouton">Créer le compte</span>
+      </div>
+      <div class="avert">Le compte est créé sur ce poste : aucune donnée n'en sort.</div>
+    </div>
+    <div class="commentaire">
+      <p><strong>Commentaire :</strong> Cliquez sur « Créer le compte » après avoir rempli le nom et les deux mots de passe identiques, puis accepté les conditions d'utilisation.</p>
+    </div>
+  </section>
+
+  <section class="ecran" id="cle">
+    <h4>Étape 2 — Noter les clés (écran : « Votre clé de récupération »)</h4>
+    <div class="illustration">
+      <div class="bar">Écran de remise de la clé de récupération</div>
+      <div class="carte">
+        <h4>Votre clé de récupération</h4>
+        <div class="champ">XXXX-XXXX-XXXX-XXXX</div>
+        <span class="bouton">Copier la clé</span>
+        <div class="avert">Sans cette clé et sans le mot de passe, les évaluations de ce poste sont définitivement illisibles.</div>
+        <label><input type="checkbox"> J'ai noté ma clé de récupération en lieu sûr.</label>
+        <span class="bouton">Continuer</span>
+        <h4>Clé d'organisation (ANAMED)</h4>
+        <div class="champ">XXXX-XXXX-XXXX-XXXX</div>
+        <div class="avert">Remettez cette clé à l'ANAMED et ne la conservez pas sur ce poste.</div>
+        <label><input type="checkbox"> J'ai remis la clé d'organisation à l'ANAMED.</label>
+        <span class="bouton">Continuer</span>
+      </div>
+    </div>
+    <div class="commentaire">
+      <p><strong>Commentaire :</strong> La clé personnelle est remise pour l'évaluateur ; la clé d'organisation est remise à l'ANAMED. La case du mot de passe et la case de l'organisation doivent être cochées avant de cliquer sur « Continuer ».</p>
+    </div>
+  </section>
+
+  <h3 id="parcours-2">4. Parcours : session, verrouillage et récupération</h3>
+  <section class="ecran" id="session">
+    <h4>Écran : « Ouvrir la session »</h4>
+    <div class="illustration">
+      <div class="bar">Écran de connexion / session verrouillée</div>
+      <div class="carte">
+        <h4>Ouvrir la session</h4>
+        <div class="champ">Mot de passe</div>
+        <span class="bouton">Ouvrir la session</span>
+        <span class="lien">Mot de passe oublié ? Utiliser la clé de récupération</span>
+      </div>
+      <div class="avert">Sans ce mot de passe et sans votre clé de récupération, les données locales sont définitivement illisibles : aucune récupération n'est possible, ni par l'ANAMED, ni par le développeur.</div>
+    </div>
+    <div class="commentaire">
+      <p><strong>Commentaire :</strong> Saisissez le mot de passe pour ouvrir la session ; utilisez le lien de récupération en cas d'oubli. Le bouton « Verrouiller » de l'en-tête ferme la session manuellement.</p>
+    </div>
+  </section>
+
+  <h3 id="parcours-3">5. Parcours : identification de la CDR</h3>
+  <section class="ecran" id="identification">
+    <h4>Écran : « 1. Identification »</h4>
+    <div class="illustration">
+      <div class="bar">Écran d'identification de la CDR</div>
+      <div class="carte">
+        <h4>1. Identification</h4>
+        <div class="champ">CDR</div><div class="champ">Province</div><div class="champ">DPS</div><div class="champ">Année</div><div class="champ">Période</div><div class="champ">Type d'évaluation</div>
+        <div class="champ">Évaluateur</div><div class="champ">Population</div><div class="champ">Capacité</div><div class="champ">Taux d'occupation</div><div class="champ">Contrat PNUD</div><div class="champ">Score précédent</div>
+      </div>
+    </div>
+    <div class="commentaire">
+      <p><strong>Commentaire :</strong> Renseignez l'identification de la CDR évaluée ; le DPS et la province sont liés au CDR du référentiel. Vérifiez la cohérence CDR / province / DPS.</p>
+    </div>
+  </section>
+
+  <h3 id="parcours-4">6. Parcours : grille, calculs, tableau de bord</h3>
+  <section class="ecran" id="grille">
+    <h4>Écran : « 2. Grille d'évaluation » et « 3. Tableaux T_ »</h4>
+    <div class="illustration">
+      <div class="bar">Grille d'évaluation et onglets de calcul T_</div>
+      <div class="carte">
+        <h4>2. Grille d'évaluation</h4>
+        <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div>
+        <h4>3. Tableaux T_</h4>
+        <div class="ligne"></div><div class="ligne"></div>
+      </div>
+    </div>
+    <div class="commentaire">
+      <p><strong>Commentaire :</strong> Saisissez les réponses Q / N / A par critère, avec observations et preuves. Les critères de type A sont calculés automatiquement depuis les tableaux T_ (organes, délais, quantités, traçabilité, pertes, archivage, IMAT, financier).</p>
+    </div>
+  </section>
+
+  <section class="ecran" id="tableau-de-bord">
+    <h4>Écran : « 4. Tableau de bord »</h4>
+    <div class="illustration">
+      <div class="bar">Tableau de bord</div>
+      <div class="carte">
+        <h4>4. Tableau de bord</h4>
+        <div class="ligne gros"></div><div class="ligne"></div><div class="ligne"></div>
+      </div>
+    </div>
+    <div class="commentaire">
+      <p><strong>Commentaire :</strong> Lisez le score global pondéré, le score et le poids par composante, la catégorie, l'évolution par rapport au score précédent, et les critères faibles (facteur &lt; 0,5).</p>
+    </div>
+  </section>
+
+  <h3 id="parcours-5">7. Parcours : plan, export, documents</h3>
+  <section class="ecran" id="plan">
+    <h4>Écran : « 5. Plan d'amélioration »</h4>
+    <div class="illustration">
+      <div class="bar">Plan d'amélioration</div>
+      <div class="carte"><h4>5. Plan d'amélioration</h4><div class="ligne"></div><div class="ligne"></div></div>
+    </div>
+    <div class="commentaire"><p><strong>Commentaire :</strong> Le plan est généré depuis les critères faibles, éditable, puis exporté.</p></div>
+  </section>
+  <section class="ecran" id="documents">
+    <h4>Écran : « 6. Documents »</h4>
+    <div class="illustration">
+      <div class="bar">Onglet Documents</div>
+      <div class="carte"><h4>6. Documents</h4><div class="ligne"></div><div class="ligne"></div></div>
+    </div>
+    <div class="commentaire"><p><strong>Commentaire :</strong> CGU, guide, aide-mémoire et page « À propos » (crédits : conception Marc BASUA · développement Daudet MUTOMBO).</p></div>
+  </section>
+
+  <h2 id="faq">8. Questions fréquentes et dépannage</h2>
+  <section class="ecran">
+    <h3>Erreurs fréquentes</h3>
+    <table>
+      <tr><th>Message / situation</th><th>Action</th></tr>
+      <tr><td>Mot de passe trop faible</td><td>Respecter les règles : au moins 10 caractères, deux familles de caractères, pas de mot courant.</td></tr>
+      <tr><td>Clé de récupération incomplète</td><td>La clé compte 24 caractères (format XXXX-XXXX-XXXX-XXXX).</td></tr>
+      <tr><td>Accès bloqué</td><td>Après 5 échecs : verrouillage 5 minutes ; l'inactivité prolongée verrouille après 15 minutes.</td></tr>
+      <tr><td>Données locales illisibles</td><td>Tenter l'import d'une sauvegarde JSON, puis effacer en dernier recours.</td></tr>
+      <tr><td>Chiffrement indisponible</td><td>Ouvrir l'application en HTTPS ou sur localhost.</td></tr>
+    </table>
+  </section>
+
+  <h2 id="glossaire">9. Glossaire</h2>
+  <section class="ecran">
+    <h3>Vocabulaire métier</h3>
+    <table>
+      <tr><th>Terme</th><th>Définition</th></tr>
+      <tr><td>CDR</td><td>Centre de Distribution Régionale.</td></tr>
+      <tr><td>DPS</td><td>District de Santé / point focal opérationnel.</td></tr>
+      <tr><td>Composante</td><td>REG, RH, ENT, DIST, INU, SIGL, SUR, IMAT, FIN (poids officiel).</td></tr>
+      <tr><td>Facteur</td><td>Score d'une composante normalisé ; les critères de type A sont calculés.</td></tr>
+      <tr><td>NA</td><td>Non applicable : le critère sort du dénominateur.</td></tr>
+      <tr><td>T_</td><td>Tableau de calcul officiel (T_ORGANES, T_DELAI, T_QTE, T_TRACE, T_PERTES, T_ARCHIV, T_IMAT, T_FIN).</td></tr>
+    </table>
+  </section>
+</main>
+<footer class="site">
+  <p>Guide d'utilisation illustré — Évaluation des CDR (ANAMED) · grille v2.4 · version de l'application 2.4.0</p>
+</footer>
+</body>
+</html>

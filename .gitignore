@@ -1,0 +1,19 @@
+# Dépendances et artefacts de build
+node_modules/
+dist/
+.vite/
+
+# Fichiers locaux et journaux
+*.log
+*.local
+.env
+.env.*
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Sauvegardes exportées depuis l'application (contiennent des données d'évaluation en clair)
+Grille_v2_*.csv
+Grille_v2_*.json
